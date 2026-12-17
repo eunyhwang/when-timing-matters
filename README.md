@@ -106,8 +106,8 @@ Outputs in `--out`: `pair_features.json` (selected features per pair), `intent_p
 }
 ```
 
-## References
-
+## References 
 - Searle, J. R. (1976). A classification of illocutionary acts. *Language in Society*, 5(1), 1–23.
 - Searle, J. R., & Vanderveken, D. (1985). *Foundations of Illocutionary Logic*. Cambridge University Press.
 - Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and Social Psychology*, 39(6), 1161–1178.
+- Zhang, H., Wang, X., Xu, H., Zhou, Q., Gao, K., Su, J., Zhao, J., Li, W., & Chen, Y. (2024). MIntRec2.0: A large-scale benchmark dataset for multimodal intent recognition and out-of-scope detection in conversations. In The Twelfth International Conference on Learning Representations (ICLR). https://openreview.net/forum?id=nY9nITZQjc
