@@ -1,0 +1,89 @@
+# Temporal features
+dial_position: position of the utterance in the conversation (0 = start, 1 = end)
+is_turn_change: speaker change at this utterance (1 = yes, 0 = no)
+n_saccades: number of rapid gaze shifts
+saccade_rate: rapid gaze shifts per frame
+n_fixations: number of gaze fixations
+fix_rate: gaze fixations per frame
+fix_coverage: proportion of the utterance spent fixating
+mean_fix_duration: mean fixation length (frames)
+first_saccade_rel: timing of the first rapid gaze shift (0-1)
+last_saccade_rel: timing of the last rapid gaze shift (0-1)
+saccade_front_ratio: share of rapid gaze shifts in the first half of the utterance
+first_fix_rel: timing of the first fixation (0-1)
+last_fix_rel: timing of the last fixation (0-1)
+fix_front_ratio: share of fixations in the first half of the utterance
+peak_yaw_rel: timing of the largest horizontal gaze shift (0-1)
+peak_pitch_rel: timing of the largest vertical gaze shift (0-1)
+yaw_slope: trend of horizontal gaze direction over the utterance
+pitch_slope: trend of vertical gaze direction over the utterance
+yaw_early_mean: mean horizontal gaze direction, first third of the utterance
+yaw_mid_mean: mean horizontal gaze direction, middle third
+yaw_late_mean: mean horizontal gaze direction, last third
+pitch_early_mean: mean vertical gaze direction, first third of the utterance
+pitch_mid_mean: mean vertical gaze direction, middle third
+pitch_late_mean: mean vertical gaze direction, last third
+gaze_entropy_yaw: dispersion of horizontal gaze (higher = more dispersed)
+gaze_entropy_pitch: dispersion of vertical gaze (higher = more dispersed)
+n_rh_bursts: number of fast right-hand movement bursts
+n_lh_bursts: number of fast left-hand movement bursts
+n_sc_bursts: number of fast upper-body movement bursts
+rh_burst_front_ratio: share of right-hand bursts in the first half of the utterance
+lh_burst_front_ratio: share of left-hand bursts in the first half of the utterance
+sc_burst_front_ratio: share of upper-body bursts in the first half of the utterance
+first_rh_burst_rel: timing of the first right-hand burst (0-1)
+last_rh_burst_rel: timing of the last right-hand burst (0-1)
+first_lh_burst_rel: timing of the first left-hand burst (0-1)
+last_lh_burst_rel: timing of the last left-hand burst (0-1)
+first_sc_burst_rel: timing of the first upper-body burst (0-1)
+last_sc_burst_rel: timing of the last upper-body burst (0-1)
+rh_peak_rel: timing of peak right-hand speed (0-1)
+lh_peak_rel: timing of peak left-hand speed (0-1)
+sc_peak_rel: timing of peak upper-body speed (0-1)
+rh_jerk: abruptness of right-hand movement
+lh_jerk: abruptness of left-hand movement
+sc_jerk: abruptness of upper-body movement
+rh_slope: trend of right-hand speed over the utterance
+lh_slope: trend of left-hand speed over the utterance
+sc_slope: trend of upper-body speed over the utterance
+rh_early_mean: mean right-hand speed, first third of the utterance
+rh_mid_mean: mean right-hand speed, middle third
+rh_late_mean: mean right-hand speed, last third
+lh_early_mean: mean left-hand speed, first third of the utterance
+lh_mid_mean: mean left-hand speed, middle third
+lh_late_mean: mean left-hand speed, last third
+sc_early_mean: mean upper-body speed, first third of the utterance
+sc_mid_mean: mean upper-body speed, middle third
+sc_late_mean: mean upper-body speed, last third
+mean_rh_acc: mean right-hand acceleration
+max_rh_acc: peak right-hand acceleration
+_duration: utterance duration (seconds)
+inter_gap: gap before this utterance
+pre_speech_silence: silence before speaking (seconds)
+post_speech_silence: silence after speaking (seconds)
+speech_onset_rel: timing of speech onset (0-1)
+speech_offset_rel: timing of speech offset (0-1)
+speech_ratio: proportion of the utterance spent speaking
+n_speech_segments: number of speech segments
+longest_intra_pause: longest pause within speech (seconds)
+xcorr_peak_lag: time lag (frames) of strongest gaze-movement coupling
+xcorr_peak_corr: strength of strongest gaze-movement coupling
+xcorr_zero_lag: gaze-movement coupling at zero lag
+cooccurrence_rate: share of gaze shifts co-occurring with a movement burst
+saccade_to_burst_gap_median: typical delay from a gaze shift to the next movement burst (frames)
+
+# Snapshot features
+gaze_mean_yaw: mean horizontal gaze direction
+gaze_mean_pitch: mean vertical gaze direction
+gaze_std_yaw: variability of horizontal gaze direction
+gaze_std_pitch: variability of vertical gaze direction
+gaze_max_d_yaw: largest frame-to-frame horizontal gaze change
+gaze_max_d_pitch: largest frame-to-frame vertical gaze change
+gaze_mean_d_yaw: mean frame-to-frame horizontal gaze change
+gaze_mean_d_pitch: mean frame-to-frame vertical gaze change
+rh_vel_mean: mean right-hand speed
+rh_vel_std: variability of right-hand speed
+lh_vel_mean: mean left-hand speed
+lh_vel_std: variability of left-hand speed
+sc_vel_mean: mean upper-body speed
+sc_vel_std: variability of upper-body speed

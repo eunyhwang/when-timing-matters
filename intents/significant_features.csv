@@ -1,0 +1,70 @@
+group,pair,feature,r,p,higher_in
+G1,Taunt/Care,_duration,-0.413,0.0,Taunt
+G1,Taunt/Care,speech_ratio,-0.319,0.0,Taunt
+G1,Taunt/Care,speech_onset_rel,0.31,0.0,Care
+G1,Taunt/Care,dial_position,-0.253,1e-06,Taunt
+G1,Taunt/Care,n_fixations,-0.237,4e-06,Taunt
+G1,Taunt/Care,sc_mid_mean,0.218,2.9e-05,Care
+G1,Taunt/Care,yaw_early_mean,-0.203,0.0001,Taunt
+G1,Taunt/Care,sc_early_mean,0.187,0.000345,Care
+G1,Taunt/Care,pre_speech_silence,0.181,0.000465,Care
+G1,Agree/Oppose,speech_ratio,0.275,0.0,Oppose
+G1,Agree/Oppose,speech_offset_rel,0.238,0.0,Oppose
+G1,Agree/Oppose,lh_early_mean,0.236,0.000133,Oppose
+G1,Agree/Oppose,post_speech_silence,-0.225,0.0,Agree
+G1,Agree/Oppose,longest_intra_pause,-0.119,0.000116,Agree
+G1,Thank/Apologise,speech_ratio,0.296,0.0,Apologise
+G1,Thank/Apologise,speech_offset_rel,0.191,0.00012,Apologise
+G1,Thank/Apologise,post_speech_silence,-0.188,0.000115,Thank
+G1,Thank/Apologise,_duration,0.178,0.000297,Apologise
+G1,Thank/Apologise,n_rh_bursts,0.15,0.000631,Apologise
+G1,Praise/Criticize,speech_ratio,0.181,0.000215,Criticize
+G1,Praise/Criticize,first_saccade_rel,-0.175,0.000486,Praise
+G1,Praise/Criticize,speech_offset_rel,0.172,0.00051,Criticize
+G2,Greet/Leave,dial_position,0.608,0.0,Leave
+G2,Greet/Leave,gaze_entropy_yaw,0.329,0.0,Leave
+G2,Greet/Leave,sc_late_mean,0.324,0.0,Leave
+G2,Greet/Leave,rh_mid_mean,0.302,5e-06,Leave
+G2,Greet/Leave,sc_burst_front_ratio,-0.292,0.0,Greet
+G2,Greet/Leave,sc_slope,0.285,0.0,Leave
+G2,Greet/Leave,speech_ratio,0.284,0.0,Leave
+G2,Greet/Leave,n_sc_bursts,0.274,0.0,Leave
+G2,Greet/Leave,rh_late_mean,0.274,4.6e-05,Leave
+G2,Greet/Leave,_duration,0.241,1e-06,Leave
+G2,Greet/Leave,gaze_entropy_pitch,0.24,1e-06,Leave
+G2,Greet/Leave,mean_rh_acc,0.239,6.5e-05,Leave
+G2,Greet/Leave,n_rh_bursts,0.222,1e-06,Leave
+G2,Greet/Leave,speech_onset_rel,-0.219,2.6e-05,Greet
+G2,Greet/Leave,max_rh_acc,0.218,0.000274,Leave
+G2,Greet/Leave,last_sc_burst_rel,0.217,3.3e-05,Leave
+G2,Greet/Leave,n_saccades,0.207,3.2e-05,Leave
+G2,Greet/Leave,pre_speech_silence,-0.198,6.2e-05,Greet
+G2,Greet/Leave,is_turn_change,-0.196,1e-06,Greet
+G2,Greet/Leave,sc_mid_mean,0.189,0.000147,Leave
+G2,Greet/Leave,cooccurrence_rate,0.184,1.1e-05,Leave
+G2,Greet/Leave,sc_peak_rel,0.174,0.000459,Leave
+G2,Inform/Advise,dial_position,0.263,0.0,Advise
+G2,Inform/Advise,gaze_entropy_pitch,-0.19,0.0,Inform
+G2,Inform/Advise,saccade_rate,-0.168,2e-06,Inform
+G2,Inform/Advise,lh_late_mean,0.163,0.000627,Advise
+G2,Inform/Advise,n_saccades,-0.158,7e-06,Inform
+G2,Inform/Advise,fix_coverage,0.144,4e-05,Advise
+G2,Inform/Advise,fix_rate,0.136,0.0001,Advise
+G2,Prevent/Invite,_duration,0.325,1.7e-05,Invite
+G2,Prevent/Invite,dial_position,-0.285,0.000163,Prevent
+G2,Confirm/Doubt,n_rh_bursts,-0.106,0.00027,Confirm
+G3,High/Low arousal,gaze_entropy_pitch,-0.19,0.0,High
+G3,High/Low arousal,fix_rate,0.145,0.0,Low
+G3,High/Low arousal,fix_coverage,0.145,0.0,Low
+G3,High/Low arousal,saccade_rate,-0.138,0.0,High
+G3,High/Low arousal,n_saccades,-0.136,0.0,High
+G3,High/Low arousal,n_fixations,0.124,0.0,Low
+G3,High/Low arousal,gaze_entropy_yaw,-0.123,0.0,High
+G3,High/Low arousal,sc_mid_mean,-0.112,0.0,High
+G3,High/Low arousal,n_sc_bursts,-0.109,0.0,High
+G3,High/Low arousal,yaw_late_mean,0.082,7e-06,Low
+G3,High/Low arousal,sc_late_mean,-0.079,1.7e-05,High
+G3,High/Low arousal,pre_speech_silence,-0.074,4.1e-05,High
+G3,High/Low arousal,first_saccade_rel,0.072,0.000136,Low
+G3,High/Low arousal,sc_early_mean,-0.069,0.00018,High
+G3,High/Low arousal,dial_position,-0.066,0.000316,High

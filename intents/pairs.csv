@@ -1,0 +1,11 @@
+group,pair,intent_a,function_a,intent_b,function_b,n_sig,auc,phase2
+G1,Taunt/Care,Taunt,Expressive,Care,Expressive,9,0.697,selected
+G1,Agree/Oppose,Agree,Assertive,Oppose,Assertive,5,0.617,
+G1,Thank/Apologise,Thank,Expressive,Apologise,Expressive,5,0.609,
+G1,Praise/Criticize,Praise,Assertive,Criticize,Assertive,3,0.603,
+G1,Comfort/Warn,Comfort,Directive,Warn,Directive,0,0.579,
+G2,Greet/Leave,Greet,Expressive,Leave,Commissive,22,0.798,excluded (dialogue position)
+G2,Inform/Advise,Inform,Assertive,Advise,Directive,7,0.627,selected
+G2,Prevent/Invite,Prevent,Directive,Invite,Commissive,2,0.611,
+G2,Confirm/Doubt,Confirm,Assertive,Doubt,Expressive,1,0.528,
+G2,Refuse/Oppose,Refuse,Commissive,Oppose,Assertive,0,0.517,

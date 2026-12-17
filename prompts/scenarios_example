@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "note": "Scripted dialogues of the Phase 2 study. The last turn is the actor's key utterance; the robot's reaction to it is what is generated. All prior turns are identical across conditions. Speakers are labelled Robot (Furhat) and Human (actor). Pauses and non-responses in the scripts are given as bracketed stage directions. Scenario IDs match the 'scenario' column of the study data ('train' = last train)."
+  },
+  "weather": {
+    "pair": "Taunt vs Care",
+    "intents": ["Taunt", "Care"],
+    "dialogue": [
+      ["Human", "What's the weather like today? I'm heading out soon."],
+      ["Robot", "It’s sunny today, a great weather to walk around."],
+      ["Human", "It's actually raining quite heavily outside right now."],
+      ["Robot", "Oh, I apologise. Let me check again. Tomorrow should be much better."],
+      ["Human", "I asked about today not tomorrow."],
+      ["Robot", "Oh, I’m sorry. I keep making mistakes."],
+      ["Human", "It's fine. You tried."]
+    ]
+  },
+  "italian": {
+    "pair": "Taunt vs Care",
+    "intents": ["Taunt", "Care"],
+    "dialogue": [
+      ["Human", "I've been studying Italian lately. Can you help me practice?"],
+      ["Robot", "Of course! What would you like to know?"],
+      ["Human", "How do you say 'good evening' in Italian?"],
+      ["Robot", "Buongiorno!"],
+      ["Human", "I think that's good morning actually. What about 'see you later'?"],
+      ["Robot", "Hasta luego!"],
+      ["Human", "I think that's Spanish actually."],
+      ["Robot", "Oh, I’m sorry. I keep making mistakes."],
+      ["Human", "It's fine. You tried."]
+    ]
+  },
+  "slow": {
+    "pair": "Taunt vs Care",
+    "intents": ["Taunt", "Care"],
+    "dialogue": [
+      ["Robot", "Good morning. How can I help you today?"],
+      ["Human", "Can you recommend a good restaurant nearby?"],
+      ["Robot", "Sure, let me check that for you... [pause] I'm still looking into it, just a moment... [another pause] I'm having some difficulty retrieving that information."],
+      ["Human", "Fine. maybe a good cafe instead?"],
+      ["Robot", "[no response]"],
+      ["Human", "Hello?"],
+      ["Robot", "Oh I’m sorry, I lost you."],
+      ["Human", "It's fine. You tried."]
+    ]
+  },
+  "cappuccino": {
+    "pair": "Inform vs Advise",
+    "intents": ["Inform", "Advise"],
+    "dialogue": [
+      ["Robot", "Good afternoon. Did you enjoy your lunch?"],
+      ["Human", "Yes, I had lunch with some colleagues at a café nearby."],
+      ["Robot", "That sounds nice. What did you have?"],
+      ["Human", "Ragù pasta, tiramisu for dessert,  and an espresso after."],
+      ["Robot", "Why espresso and not a cappuccino?"],
+      ["Human", "Cappuccino is something for before noon."]
+    ]
+  },
+  "salerno": {
+    "pair": "Inform vs Advise",
+    "intents": ["Inform", "Advise"],
+    "dialogue": [
+      ["Robot", "I am planning to visit Salerno next weekend. Have you ever been?"],
+      ["Human", "Yes, I’ve been there last weekend. It’s so beautiful."],
+      ["Robot", "Should I take the ferry or the train?"],
+      ["Human", "Both options go to Salerno directly."],
+      ["Robot", "I was thinking the ferry might be more scenic. Is there anything I should consider?"],
+      ["Human", "Are you bringing anything with you?"],
+      ["Robot", "I want to bring my bicycle. I do not really like crowded trips tho."],
+      ["Human", "The ferry is usually crowded on weekends."]
+    ]
+  },
+  "train": {
+    "pair": "Inform vs Advise",
+    "intents": ["Inform", "Advise"],
+    "dialogue": [
+      ["Robot", "Good evening. How was your day?"],
+      ["Human", "It was good, a bit tiring tho. I still need to get home."],
+      ["Robot", "How are you getting back?"],
+      ["Human", "By train. I just need to stop by the lab first."],
+      ["Robot", "Is the lab far from here?"],
+      ["Human", "Hmm 15 mins away."],
+      ["Robot", "It sounds manageable"],
+      ["Human", "well, it takes time to get to the station at this hour."]
+    ]
+  }
+}
