@@ -9,10 +9,10 @@ This repository accompanies the HRI '27 paper *When Timing Matters*. It contains
 ├── docs/
 │   ├── overview.png                   study pipeline (Section 1)
 │   └── framework.png                  framework: inputs, steps, outputs (Section 2)
-├── supplementary/
-│   ├── FEATURES.md                    72 temporal + 14 snapshot features: definitions, threshold procedures
+├── research_materials/
+│   ├── features.md                    72 temporal + 14 snapshot features: definitions, threshold procedures
 │   ├── intent_functions.csv           speech act function of each intent
-│   ├── pairs.csv                      groupings, pairs, n significant features, AUC, Phase 2 selection
+│   ├── intent_pairs.csv               groupings, pairs, n significant features, AUC, Phase 2 selection
 │   └── significant_features.csv       significant features per pair (r, p, direction)
 └── framework/
     ├── build_prompts.py               prompt builder
@@ -74,15 +74,38 @@ cd framework
 python build_prompts.py --features features.csv --label-col Label \
     --pairs pairs_example.csv --scenarios scenarios_example.json --out out/
 ```
-features.csv is your own file of extracted features (extraction code is not included); see FEATURES.md for definitions and features_template.csv for the column names.
+| Input | Format |
+|---|---|
+| `--features` | Your own extracted features (extraction code is not included): CSV, one row per utterance, with an intent label column and one column per temporal feature (see [`FEATURES.md`](materials/FEATURES.md) and [`features_template.csv`](framework/features_template.csv)) |
+| `--pairs` | CSV with columns `intent_a`, `intent_b` (see [`pairs_example.csv`](framework/pairs_example.csv)) |
+| `--scenarios` | JSON with your scripted dialogues; the last turn is the key utterance (see [`scenarios_example.json`](framework/scenarios_example.json)) |
+| `--descriptions` | Plain-language description of each feature, inserted into the prompt ([`feature_descriptions.txt`](framework/feature_descriptions.txt); edit the wording and units to match your extraction) |
+| `--system` | Optional text file with a system prompt |
 
-[inputs table]
+For each pair, the script selects the temporal features that differ significantly between the two intents (Mann–Whitney U, two-sided, Bonferroni-corrected over all features), orders them by effect size, and inserts the target intent's median values into its Temporal ON prompt. Each intent must belong to exactly one pair.
+
+Outputs in --out: pair_features.json (selected features per pair), intent_profiles.json (median values per intent), prompts.jsonl and prompts.txt (the prompts, machine-readable and plain text).
 
 ### Example from our study
-**Scenario:** [dialogue]
-**Temporal OFF prompt:** ... → **Response:** ...
-**Temporal ON prompt (Taunt):** ... → **Response:** ...
-**Temporal ON prompt (Care):** ... → **Response:** ...
+<img width="966" height="635" alt="Screenshot 2026-12-18 135305" src="https://github.com/user-attachments/assets/80f3e1aa-0796-4f58-bb1b-05e2918c04d5" />
+<img width="995" height="805" alt="Screenshot 2026-12-18 135318" src="https://github.com/user-attachments/assets/1b067dbd-e959-49eb-9499-1f81c03dc145" />
 
 ## Citation
+
+If you use this repository, please cite:
+
+```bibtex
+@inproceedings{TODO,
+  title     = {When Timing Matters: Temporal Nonverbal Features for Intent Recognition and Robot Behaviour in HRI},
+  author    = {TODO},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27)},
+  year      = {2027}
+}
+```
+
 ## References
+
+- Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and Social Psychology*, 39(6), 1161–1178.
+- Searle, J. R. (1976). A classification of illocutionary acts. *Language in Society*, 5(1), 1–23.
+- Searle, J. R., & Vanderveken, D. (1985). *Foundations of Illocutionary Logic*. Cambridge University Press.
+- Zhang, H., Wang, X., Xu, H., Zhou, Q., Gao, K., Su, J., Zhao, J., Li, W., & Chen, Y. (2024). MIntRec2.0: A large-scale benchmark dataset for multimodal intent recognition and out-of-scope detection in conversations. In *The Twelfth International Conference on Learning Representations (ICLR)*. https://openreview.net/forum?id=nY9nITZQjc
