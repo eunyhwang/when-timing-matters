@@ -97,11 +97,13 @@ Outputs in --out: pair_features.json (selected features per pair), intent_profil
 If you use this repository, please cite:
 
 ```bibtex
-@inproceedings{TODO,
+@inproceedings{hwang2027timing,
   title     = {When Timing Matters: Temporal Nonverbal Features for Intent Recognition and Robot Behaviour in HRI},
-  author    = {TODO},
+  author    = {Hwang, Eunyoung and Rossi, Alessandra and Rossi, Silvia},
   booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27)},
-  year      = {2027}
+  year      = {2027},
+  publisher = {ACM},
+  doi       = {10.1145/3833868.3874468}
 }
 ```
 
