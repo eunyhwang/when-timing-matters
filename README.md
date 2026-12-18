@@ -57,59 +57,6 @@ based on the MIntRec 2.0 intent definitions and the data.
 
 ## 2. Framework: robot responses from your own data
 
-```mermaid
-flowchart TD
-    subgraph IN["Inputs"]
-        FEAT["features.csv<br/>your extracted features<br/>(see FEATURES.md, features_template.csv)"]
-        PAIRS["pairs_example.csv<br/>(or intent_pairs.csv, or your own pairs)"]
-        SCEN["scenarios_example.json<br/>(or your own scenarios)"]
-        DESC["feature_descriptions.txt<br/>plain-language feature descriptions"]
-        SYS["system prompt<br/>(optional)"]
-    end
-
-    subgraph BUILD["build_prompts.py"]
-        SEL["1. Select features per pair<br/>significant temporal features<br/>Mann–Whitney U, Bonferroni, ordered by effect size"]
-        PROF["2. Profile per intent<br/>median value of each selected feature"]
-        ASM["3. Assemble prompts<br/>Temporal OFF: dialogue only<br/>Temporal ON: dialogue + intent profile<br/>(intent label never shown)"]
-        SEL --> PROF --> ASM
-    end
-
-    subgraph OUT["Outputs (--out)"]
-        PF["pair_features.json<br/>selected features per pair"]
-        IP["intent_profiles.json<br/>median values per intent"]
-        PR["prompts.jsonl / prompts.txt<br/>Temporal OFF and ON prompts"]
-    end
-
-    LLM["LLM of your choice"]
-
-    subgraph RESP["Robot responses"]
-        RA["Response A<br/>Temporal OFF"]
-        RB["Response B<br/>Temporal ON, intent 1"]
-        RC["Response C<br/>Temporal ON, intent 2"]
-    end
-
-    FEAT --> SEL
-    PAIRS --> SEL
-    FEAT --> PROF
-    SCEN --> ASM
-    DESC --> ASM
-    SYS -.-> ASM
-
-    SEL --> PF
-    PROF --> IP
-    ASM --> PR
-
-    PR --> LLM
-    LLM --> RA
-    LLM --> RB
-    LLM --> RC
-
-    classDef repo fill:#FFDCA7,stroke:#B97A2A,color:#2B2B2B
-    classDef user fill:#D9D6CF,stroke:#8A867E,color:#2B2B2B
-    class PAIRS,SCEN,DESC repo
-    class FEAT,SYS,PF,IP,PR,RA,RB,RC user
-```
-
 ![Framework](docs/framework.png)
 
 The prompt builder turns your extracted features, intent pairs and scripted dialogues
@@ -132,7 +79,7 @@ python build_prompts.py --features features.csv --label-col Label \
 | `--features` | Your own extracted features (extraction code is not included): CSV, one row per utterance, with an intent label column and one column per temporal feature (see [`FEATURES.md`](materials/FEATURES.md) and [`features_template.csv`](framework/features_template.csv)) |
 | `--pairs` | CSV with columns `intent_a`, `intent_b` (see [`pairs_example.csv`](framework/pairs_example.csv)) |
 | `--scenarios` | JSON with your scripted dialogues; the last turn is the key utterance (see [`scenarios_example.json`](framework/scenarios_example.json)) |
-| `--descriptions` | Plain-language description of each feature, inserted into the prompt ([`feature_descriptions.txt`](framework/feature_descriptions.txt); edit the wording and units to match your extraction) |
+| <code>‑‑descriptions</code> | Plain-language description of each feature, inserted into the prompt ([`feature_descriptions.txt`](framework/feature_descriptions.txt); edit the wording and units to match your extraction) |
 | `--system` | Optional text file with a system prompt |
 
 For each pair, the script selects the temporal features that differ significantly between the two intents (Mann–Whitney U, two-sided, Bonferroni-corrected over all features), orders them by effect size, and inserts the target intent's median values into its Temporal ON prompt. Each intent must belong to exactly one pair.
@@ -140,8 +87,10 @@ For each pair, the script selects the temporal features that differ significantl
 Outputs in --out: pair_features.json (selected features per pair), intent_profiles.json (median values per intent), prompts.jsonl and prompts.txt (the prompts, machine-readable and plain text).
 
 ### Example from our study
-<img width="966" height="635" alt="Screenshot 2026-12-18 135305" src="https://github.com/user-attachments/assets/80f3e1aa-0796-4f58-bb1b-05e2918c04d5" />
-<img width="995" height="805" alt="Screenshot 2026-12-18 135318" src="https://github.com/user-attachments/assets/1b067dbd-e959-49eb-9499-1f81c03dc145" />
+<p align="center">
+<img width="49%" height="635" align="top" alt="Temporal OFF" src="https://github.com/user-attachments/assets/80f3e1aa-0796-4f58-bb1b-05e2918c04d5" />
+<img width="49%" height="805" align="top" alt="Temporal ON" src="https://github.com/user-attachments/assets/1b067dbd-e959-49eb-9499-1f81c03dc145" />
+</p>
 
 ## Citation
 
