@@ -3,7 +3,7 @@
 This repository accompanies the HRI '27 paper *When Timing Matters*. It contains
 (1) research materials for the paper and (2) a framework for replicating our approach to temporally informed robot responses with your own data.
 
-'''
+```
 .
 ├── README.md
 ├── docs/
@@ -20,7 +20,7 @@ This repository accompanies the HRI '27 paper *When Timing Matters*. It contains
     ├── features_template.csv          column layout for your extracted features
     ├── pairs_example.csv              example input: intent pairs
     └── scenarios_example.json         example input: scripted dialogue
-'''
+```
 
 ## 1. Research materials
 
