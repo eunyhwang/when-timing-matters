@@ -57,6 +57,59 @@ based on the MIntRec 2.0 intent definitions and the data.
 
 ## 2. Framework: robot responses from your own data
 
+```mermaid
+flowchart TD
+    subgraph IN["Inputs"]
+        FEAT["features.csv<br/>your extracted features<br/>(see FEATURES.md, features_template.csv)"]
+        PAIRS["pairs_example.csv<br/>(or intent_pairs.csv, or your own pairs)"]
+        SCEN["scenarios_example.json<br/>(or your own scenarios)"]
+        DESC["feature_descriptions.txt<br/>plain-language feature descriptions"]
+        SYS["system prompt<br/>(optional)"]
+    end
+
+    subgraph BUILD["build_prompts.py"]
+        SEL["1. Select features per pair<br/>significant temporal features<br/>Mann–Whitney U, Bonferroni, ordered by effect size"]
+        PROF["2. Profile per intent<br/>median value of each selected feature"]
+        ASM["3. Assemble prompts<br/>Temporal OFF: dialogue only<br/>Temporal ON: dialogue + intent profile<br/>(intent label never shown)"]
+        SEL --> PROF --> ASM
+    end
+
+    subgraph OUT["Outputs (--out)"]
+        PF["pair_features.json<br/>selected features per pair"]
+        IP["intent_profiles.json<br/>median values per intent"]
+        PR["prompts.jsonl / prompts.txt<br/>Temporal OFF and ON prompts"]
+    end
+
+    LLM["LLM of your choice"]
+
+    subgraph RESP["Robot responses"]
+        RA["Response A<br/>Temporal OFF"]
+        RB["Response B<br/>Temporal ON, intent 1"]
+        RC["Response C<br/>Temporal ON, intent 2"]
+    end
+
+    FEAT --> SEL
+    PAIRS --> SEL
+    FEAT --> PROF
+    SCEN --> ASM
+    DESC --> ASM
+    SYS -.-> ASM
+
+    SEL --> PF
+    PROF --> IP
+    ASM --> PR
+
+    PR --> LLM
+    LLM --> RA
+    LLM --> RB
+    LLM --> RC
+
+    classDef repo fill:#FFDCA7,stroke:#B97A2A,color:#2B2B2B
+    classDef user fill:#D9D6CF,stroke:#8A867E,color:#2B2B2B
+    class PAIRS,SCEN,DESC repo
+    class FEAT,SYS,PF,IP,PR,RA,RB,RC user
+```
+
 ![Framework](docs/framework.png)
 
 The prompt builder turns your extracted features, intent pairs and scripted dialogues
