@@ -3,6 +3,25 @@
 This repository accompanies the HRI '27 paper *When Timing Matters*. It contains
 (1) research materials for the paper and (2) a framework for replicating our approach to temporally informed robot responses with your own data.
 
+'''
+.
+├── README.md
+├── docs/
+│   ├── overview.png                   study pipeline (Section 1)
+│   └── framework.png                  framework: inputs, steps, outputs (Section 2)
+├── supplementary/
+│   ├── FEATURES.md                    72 temporal + 14 snapshot features: definitions, threshold procedures
+│   ├── intent_functions.csv           speech act function of each intent
+│   ├── pairs.csv                      groupings, pairs, n significant features, AUC, Phase 2 selection
+│   └── significant_features.csv       significant features per pair (r, p, direction)
+└── framework/
+    ├── build_prompts.py               prompt builder
+    ├── feature_descriptions.txt       feature descriptions inserted into prompts
+    ├── features_template.csv          column layout for your extracted features
+    ├── pairs_example.csv              example input: intent pairs
+    └── scenarios_example.json         example input: scripted dialogue
+'''
+
 ## 1. Research materials
 
 ![Study pipeline](docs/overview.png)
